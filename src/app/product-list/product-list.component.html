@@ -1,0 +1,29 @@
+<div class="list-container">
+  <h2>Productos Disponibles</h2>
+
+  <div *ngIf="productService.getProducts().length === 0">
+    No existen productos registrados
+  </div>
+
+  <div class="grid">
+
+    <div *ngFor="let product of productService.getProducts()" class="card">
+
+      <h3>{{ product.name }}</h3>
+
+      <p class="price">$ {{ product.price }}</p>
+
+      <p class="category">{{ product.category }}</p>
+
+      <p class="description">
+        {{ product.description }}
+      </p>
+
+      <button (click)="deleteProduct(product.id)">
+        Eliminar
+      </button>
+
+    </div>
+
+  </div>
+</div>

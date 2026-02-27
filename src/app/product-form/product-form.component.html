@@ -1,0 +1,38 @@
+<div class="form-container">
+  <h2>Registrar Producto</h2>
+
+  <input 
+    type="text"
+    placeholder="Nombre del producto"
+    [(ngModel)]="newProduct.name">
+
+  <input 
+    type="number"
+    placeholder="Precio"
+    [(ngModel)]="newProduct.price">
+
+ 
+  <select [(ngModel)]="newProduct.category">
+    <option value="">Seleccione categoría</option>
+    <option *ngFor="let cat of categories" [value]="cat">
+      {{ cat }}
+    </option>
+  </select>
+
+  <div class="category-add">
+    <input 
+      type="text"
+      placeholder="Nueva categoría"
+      [(ngModel)]="newCategory">
+    <button (click)="addCategory()">Agregar categoría</button>
+  </div>
+
+  <textarea 
+    placeholder="Descripción"
+    [(ngModel)]="newProduct.description">
+  </textarea>
+
+  <button class="add-btn" (click)="addProduct()">
+    Agregar Producto
+  </button>
+</div>
